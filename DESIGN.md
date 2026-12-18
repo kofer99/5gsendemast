@@ -368,7 +368,7 @@ Fehler: `400` (`error: name` oder `invalid`, mit deutschem `reason`), `409` Name
 **Missbrauchsschutz (plausibilisieren statt verhindern)**
 
 Ein reines Browser-Spiel lässt sich nie vollständig gegen Cheats absichern. Das ist bewusst akzeptiert.
-- **Plausibilität:** Der Wert darf nicht größer sein als alle Einwohner der gemeldeten Phase und nicht kleiner als die der Vorphase. Mindest-Spielzeit je Phase: Europa 20 Min., Welt 40 Min., Orbit 60 Min., Universum-Phase 75 Min., ganzes Universum 90 Min. (etwa ein Drittel des schnellsten simulierten Durchlaufs). Gesamt-FP höchstens 1e22.
+- **Plausibilität:** Der Wert darf nicht größer sein als alle Einwohner der gemeldeten Phase und nicht kleiner als die der Vorphase. Mindest-Spielzeit je Phase: Europa 20 Min., Welt 40 Min., Orbit 60 Min., Universum-Phase 75 Min., ganzes Universum 90 Min. (etwa ein Drittel des schnellsten simulierten Durchlaufs). Gesamt-FP höchstens 1e300 (praktisch unbegrenzt; bis 18.12.2026 waren es 1e22).
 - **Rate-Limit:** höchstens 1 Meldung pro Minute und höchstens 5 neue Einträge pro Tag je `ip_hash`.
 - **`ip_hash`** = SHA-256(gekürzte IP + Tagesdatum + Secret `IP_SALT`), auf 128 Bit gekürzt. Gekürzt wird auf das Netz (IPv4 drei Blöcke, IPv6 48 Bit). Nach 24 h wird der Wert gelöscht (bei jeder Meldung). Die IP wird nie gespeichert.
 - **Namensfilter:** kurze Sperrliste (Beleidigungen, NS-Begriffe), auch mit Ziffern statt Buchstaben („N4zi“). Dazu reservierte Namen wie „Admin“ oder „BAfG“. URLs sind durch den Zeichensatz ausgeschlossen.

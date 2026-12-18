@@ -392,6 +392,9 @@ test('Bestenliste: Plausibilität', () => {
   eq(lb.checkEntry({ ...base, phase: 5, score: Math.floor(lb.PHASE_TOTALS[5]), playtime: 80 * 60 }).field, 'playtime', 'Universum in 80 Min.');
   eq(lb.checkEntry({ ...base, runId: 'xyz' }).field, 'runId');
   eq(lb.checkEntry({ ...base, fpAll: Infinity }).field, 'fpAll');
+  ok(lb.checkEntry({ ...base, fpAll: 1e22 * 1000 }).ok, 'FP über der alten Grenze 1e22');
+  ok(lb.checkEntry({ ...base, fpAll: 1e300 }).ok, 'FP genau an der Grenze');
+  eq(lb.checkEntry({ ...base, fpAll: 1e301 }).field, 'fpAll', 'FP über der Grenze');
   eq(lb.checkEntry({ ...base, phase: 2.5 }).field, 'phase');
   eq(lb.checkEntry(null).ok, false);
 });

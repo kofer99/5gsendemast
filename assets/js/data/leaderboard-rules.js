@@ -10,7 +10,9 @@ export const PHASE_NAMES = { 1: 'Deutschland', 2: 'Europa', 3: 'Welt', 4: 'Orbit
 export const MIN_PLAYTIME = { 1: 0, 2: 20 * 60, 3: 40 * 60, 4: 60 * 60, 5: 75 * 60 };
 export const MIN_PLAYTIME_UNIVERSE = 90 * 60;
 
-export const MAX_FP_ALL = 1e22;           // weit über allem, was Simulationen mit vielen Neustarts erreichen
+// Praktisch unbegrenzt: lange Spiele mit vielen Neustarts sollen nie abgelehnt werden. Bleibt sicher unter
+// Number.MAX_VALUE (~1,8e308), damit JSON und D1 (REAL = 64-Bit-Gleitkomma) die Zahl noch endlich speichern.
+export const MAX_FP_ALL = 1e300;
 export const MAX_PLAYTIME = 10 * 365 * 86400;
 export const NAME_RE = /^[A-Za-z0-9ÄÖÜäöüß_-]{3,16}$/;
 export const RUN_ID_RE = /^[0-9a-f]{24}$/;
